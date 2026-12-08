@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>فحص تصريح استثناء تظليل مركبة (طبي)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-950: #083b24;
+      --green-900: #0a4a2b;
+      --green-800: #0b5a35;
+      --green-700: #0e7a48;
+      --green-600: #138c54;
+      --green-100: #e9f5ee;
+      --green-050: #f4f9f6;
+      --ink: #11241c;
+      --muted: #55685f;
+      --line: #dfe6e2;
+      --white: #ffffff;
+      --amber-bg: #fff8e6;
+      --amber-ink: #8a5a08;
+      --amber-line: #f3d79b;
+      --red-bg: #fdf0ef;
+      --red-ink: #9e2f28;
+      --red-line: #f4c7c3;
+      --shadow-card: 0 8px 24px rgba(10, 74, 43, 0.06);
+      --font-main: 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      margin: 0;
+      font-family: var(--font-main);
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.high-contrast { --white: #f8fbf9; --line: #9eb3a8; --muted: #32443c; }
+    button, input { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button, a { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+    .container { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
+
+    .gov-top-strip { background: var(--green-900); color: var(--white); font-size: 12px; font-weight: 600; }
+    .gov-top-strip-inner { min-height: 36px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .gov-code { font-weight: 700; letter-spacing: 0.4px; font-size: 13px; }
+
+    .site-header { background: var(--white); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 30; }
+    .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .entity-brand { display: flex; align-items: center; gap: 12px; }
+
+    .header-traffic-crest {
+      width: 48px; height: 54px; border-radius: 12px;
+      background: linear-gradient(180deg, #dff2e7 0%, #c8e7d5 100%);
+      border: 1.5px solid #3c8d63; color: #0b4d2e;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      flex: none; padding: 4px; text-align: center;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+    }
+    .header-traffic-crest .crest-top { font-size: 9px; line-height: 1; color: #8b6b1d; margin-bottom: 1px; }
+    .header-traffic-crest .crest-main { font-size: 11px; font-weight: 700; line-height: 1.2; color: #083b24; }
+    .header-traffic-crest .crest-sub { font-size: 8px; font-weight: 600; color: #265d42; margin-top: 1px; }
+
+    .entity-titles strong { display: block; font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+    .entity-titles span { display: block; font-size: 12px; color: var(--muted); font-weight: 500; }
+
+    .btn-primary {
+      background: var(--green-700); color: var(--white); border: 1px solid var(--green-700);
+      border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: background-color 0.18s ease, transform 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--green-800); border-color: var(--green-800); }
+    .btn-primary:disabled { opacity: 0.65; cursor: wait; }
+
+    .breadcrumb-bar { padding: 14px 0; border-bottom: 1px solid #edf2ef; background: #fcfefd; font-size: 13px; color: var(--muted); }
+    .breadcrumb-list { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .breadcrumb-current { color: var(--ink); font-weight: 600; }
+
+    .service-hero { padding: 36px 0 28px; }
+    .service-tag { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 6px; background: var(--green-100); color: var(--green-800); font-size: 12px; font-weight: 700; margin-bottom: 14px; }
+    .service-hero h1 { margin: 0 0 12px; font-size: clamp(26px, 4vw, 36px); font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .service-hero p { margin: 0 0 22px; max-width: 720px; font-size: 15px; color: var(--muted); line-height: 1.8; }
+
+    .divider-line { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+    .lookup-section { padding: 36px 0 42px; }
+    .lookup-section-header { margin-bottom: 20px; }
+    .lookup-section-header h2 { margin: 0 0 6px; font-size: 22px; font-weight: 700; color: var(--ink); }
+    .lookup-section-header p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    .lookup-card {
+      background: var(--white); border: 1px solid var(--line); border-radius: 14px;
+      padding: 26px; box-shadow: var(--shadow-card); max-width: 760px;
+    }
+
+    .lookup-card-top {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+      padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid #edf2ef;
+    }
+    .lookup-card-title h3 { margin: 0 0 4px; font-size: 19px; font-weight: 700; color: var(--ink); }
+    .lookup-card-title p { margin: 0; font-size: 13px; color: var(--muted); }
+    .shield-badge { width: 40px; height: 40px; border-radius: 50%; background: var(--green-100); color: var(--green-700); display: grid; place-items: center; flex: none; }
+
+    .field-group label { display: block; font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+    .plate-input {
+      width: 100%; height: 52px; padding: 0 16px; border: 1px solid #cbd6d0; border-radius: 10px;
+      background: var(--white); color: var(--ink); font-size: 16px; font-weight: 600; outline: none;
+    }
+    .plate-input:focus { border-color: var(--green-700); box-shadow: 0 0 0 3px rgba(14, 122, 72, 0.14); }
+    .field-helper { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .lookup-submit-wrap { margin-top: 18px; }
+    .btn-submit-full { width: 100%; height: 50px; font-size: 16px; font-weight: 700; border-radius: 10px; }
+
+    /* بطاقة التحقق الخضراء المطابقة للصورة */
+    .verification-card {
+      margin-top: 22px;
+      border-radius: 14px;
+      padding: 22px 20px;
+      background: #e8f5ee;
+      border: 1px solid #bfe0ce;
+    }
+    .verification-card.expired {
+      background: var(--amber-bg);
+      border-color: var(--amber-line);
+    }
+    .verification-card.revoked,
+    .verification-card.not-found {
+      background: var(--red-bg);
+      border-color: var(--red-line);
+    }
+
+    .verification-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(14, 122, 72, 0.16);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .verification-card.expired .verification-banner { border-bottom-color: rgba(138, 90, 8, 0.2); }
+    .verification-card.revoked .verification-banner,
+    .verification-card.not-found .verification-banner { border-bottom-color: rgba(158, 47, 40, 0.2); }
+
+    .verification-banner-icon {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 2px solid #0e7a48; color: #0e7a48;
+      display: grid; place-items: center; flex: none;
+    }
+    .verification-card.expired .verification-banner-icon { border-color: var(--amber-ink); color: var(--amber-ink); }
+    .verification-card.revoked .verification-banner-icon,
+    .verification-card.not-found .verification-banner-icon { border-color: var(--red-ink); color: var(--red-ink); }
+
+    .verification-banner-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0b5d37;
+      margin: 0;
+    }
+    .verification-card.expired .verification-banner-title { color: var(--amber-ink); }
+    .verification-card.revoked .verification-banner-title,
+    .verification-card.not-found .verification-banner-title { color: var(--red-ink); }
+
+    .verification-rows {
+      display: flex;
+      flex-direction: column;
+    }
+    .verification-row {
+      padding: 15px 4px;
+      border-bottom: 1px solid rgba(14, 122, 72, 0.14);
+    }
+    .verification-card.expired .verification-row { border-bottom-color: rgba(138, 90, 8, 0.15); }
+    .verification-card.revoked .verification-row { border-bottom-color: rgba(158, 47, 40, 0.15); }
+    .verification-row:last-child { border-bottom: 0; padding-bottom: 4px; }
+
+    .verification-row span {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .verification-row strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .verification-row strong.status-green { color: #0e7a48; }
+    .verification-row strong.status-amber { color: var(--amber-ink); }
+    .verification-row strong.status-red { color: var(--red-ink); }
+
+    .about-service-section { padding: 36px 0 56px; }
+    .about-service-section h2 { margin: 0 0 18px; font-size: 22px; font-weight: 700; color: var(--ink); }
+    .service-points-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .service-points-list li { display: flex; align-items: center; gap: 12px; padding: 16px 4px; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink); font-weight: 500; }
+    .bullet-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green-700); flex: none; }
+
+    .gov-agency-card { margin-top: 32px; max-width: 760px; background: var(--white); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-card); }
+    .gov-agency-card-head { background: #f5f7f6; padding: 18px 22px; border-bottom: 1px solid var(--line); }
+    .gov-agency-card-head h3 { margin: 0; font-size: 20px; font-weight: 700; color: var(--ink); }
+    .gov-agency-profile { padding: 22px; display: flex; align-items: center; justify-content: flex-start; gap: 18px; border-bottom: 1px solid #edf2ef; }
+    .gov-agency-names strong { display: block; font-size: 20px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+    .gov-agency-names span { display: block; font-size: 15px; color: var(--muted); margin-top: 2px; }
+
+    .traffic-crest-badge {
+      width: 68px; height: 76px; border-radius: 14px;
+      background: linear-gradient(180deg, #dff2e7 0%, #c8e7d5 100%);
+      border: 2px solid #3c8d63; color: #083b24;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      flex: none; padding: 6px; text-align: center;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+    }
+    .traffic-crest-badge .crest-top { font-size: 11px; line-height: 1; color: #8b6b1d; margin-bottom: 3px; }
+    .traffic-crest-badge .crest-main { font-size: 13px; font-weight: 700; line-height: 1.25; }
+    .traffic-crest-badge .crest-sub { font-size: 9px; font-weight: 600; color: #265d42; margin-top: 2px; }
+
+    .gov-service-attrs { padding: 0 22px; }
+    .gov-attr-row { padding: 18px 0; border-bottom: 1px solid #edf2ef; }
+    .gov-attr-row:last-child { border-bottom: 0; }
+    .gov-attr-row span { display: block; font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+    .gov-attr-row strong { display: block; font-size: 17px; font-weight: 700; color: var(--ink); }
+
+    .site-footer { background: var(--green-900); color: var(--white); padding: 44px 0 34px; }
+    .footer-block { padding-bottom: 26px; margin-bottom: 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+    .footer-block-title { margin: 0 0 14px; font-size: 16px; font-weight: 700; color: var(--white); }
+    .social-btn-square { width: 44px; height: 44px; border-radius: 8px; border: 1.5px solid rgba(255, 255, 255, 0.75); background: transparent; color: var(--white); display: inline-grid; place-items: center; font-size: 18px; font-weight: 700; }
+    .accessibility-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .a11y-btn { width: 46px; height: 42px; border-radius: 8px; border: 1.5px solid rgba(255, 255, 255, 0.72); background: transparent; color: var(--white); display: grid; place-items: center; }
+    .store-badges { display: flex; flex-wrap: wrap; gap: 12px; }
+    .store-badge-btn { min-width: 168px; padding: 10px 16px; border-radius: 10px; background: #060908; border: 1px solid rgba(255, 255, 255, 0.28); color: var(--white); display: inline-flex; align-items: center; gap: 10px; text-align: right; }
+    .store-badge-text small { display: block; font-size: 10px; color: #d6e2dc; line-height: 1.2; }
+    .store-badge-text strong { display: block; font-size: 15px; font-weight: 700; line-height: 1.3; }
+    .footer-legal-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 20px; margin-bottom: 18px; font-size: 13px; color: #e6f1eb; }
+    .footer-legal-links a { text-decoration: underline; text-underline-offset: 4px; }
+    .footer-bottom-meta { text-align: center; font-size: 13px; color: #d7e6de; }
+    .footer-bottom-meta p { margin: 4px 0; }
+    .vision-mark { margin-top: 18px; text-align: center; }
+    .vision-mark strong { display: block; font-size: 20px; font-weight: 700; }
+    .vision-mark span { display: block; font-size: 11px; letter-spacing: 2.2px; color: #cde0d6; }
+
+    @media (max-width: 640px) {
+      .lookup-card, .gov-agency-profile, .gov-service-attrs { padding-inline: 18px; }
+      .verification-banner-title { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="gov-top-strip">
+    <div class="container gov-top-strip-inner">
+      <span>المنصة الوطنية الموحدة</span>
+      <span class="gov-code">GOV.SA</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="entity-brand">
+        <div class="header-traffic-crest" aria-hidden="true">
+          <span class="crest-top">✦</span>
+          <span class="crest-main">المرور</span>
+          <span class="crest-sub">الأمن العام</span>
+        </div>
+        <div class="entity-titles">
+          <strong>المديرية العامة للمرور</strong>
+          <span>المملكة العربية السعودية</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a class="btn-primary" href="#lookup-section">بدء الخدمة</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="breadcrumb-bar" aria-label="مسار التنقل">
+    <div class="container">
+      <ol class="breadcrumb-list">
+        <li><a href="#top">الرئيسية</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="#about-service">الخدمات</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="breadcrumb-current" aria-current="page">فحص تصريح التظليل</li>
+      </ol>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="service-hero">
+      <div class="container">
+        <span class="service-tag">خدمات المرور</span>
+        <h1>فحص تصريح استثناء تظليل مركبة (طبي)</h1>
+        <p>
+          خدمة إلكترونية تتيح الاستعلام عن حالة تصريح استثناء تظليل المركبة لأسباب طبية، والتحقق من بيانات التصريح وتاريخ سريانه باستخدام رقم اللوحة.
+        </p>
+        <div>
+          <a class="btn-primary" href="#lookup-section">بدء الخدمة ←</a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider-line">
+
+    <section class="lookup-section" id="lookup-section">
+      <div class="container">
+        <div class="lookup-section-header">
+          <h2>الاستعلام عن التصريح</h2>
+          <p>أدخل رقم لوحة المركبة كما هو مسجل في رخصة السير لعرض بيانات التصريح وحالته.</p>
+        </div>
+
+        <div class="lookup-card">
+          <form id="permitLookupForm" novalidate>
+            <div class="lookup-card-top">
+              <div class="lookup-card-title">
+                <h3>فحص تصريح التظليل</h3>
+                <p>النتيجة تظهر مباشرة بعد إدخال رقم اللوحة</p>
+              </div>
+              <div class="shield-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <path d="M12 2l7 3v6c0 5.5-3 9.8-7 11-4-1.2-7-5.5-7-11V5l7-3z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="plateNumberInput">رقم لوحة المركبة</label>
+              <input
+                type="text"
+                id="plateNumberInput"
+                name="plateNumber"
+                class="plate-input"
+                placeholder="ب ع م 4721"
+                autocomplete="off"
+                maxlength="24"
+                required
+              >
+              <div class="field-helper">اكتب الحروف والأرقام بالكامل كما تظهر في رخصة السير.</div>
+            </div>
+
+            <div class="lookup-submit-wrap">
+              <button type="submit" id="submitLookupBtn" class="btn-primary btn-submit-full">
+                <span>فحص التصريح</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="M21 21l-4.35-4.35"/>
+                </svg>
+              </button>
+            </div>
+          </form>
+
+          <!-- منطقة ظهور بطاقة التحقق الخضراء المطابقة للصورة -->
+          <div id="lookupResult" hidden aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider-line">
+
+    <section class="about-service-section" id="about-service">
+      <div class="container">
+        <h2>عن الخدمة</h2>
+        <ul class="service-points-list">
+          <li><span class="bullet-dot"></span><span>التحقق من صلاحية الاستثناء الطبي لتظليل المركبة.</span></li>
+          <li><span class="bullet-dot"></span><span>عرض رقم التقرير الطبي وتاريخي إصدار التصريح وانتهائه.</span></li>
+          <li><span class="bullet-dot"></span><span>توضيح حالة التصريح: ساري المفعول، منتهي، أو ملغى.</span></li>
+        </ul>
+
+        <article class="gov-agency-card">
+          <div class="gov-agency-card-head">
+            <h3>الجهة الحكومية</h3>
+          </div>
+          <div class="gov-agency-profile">
+            <div class="traffic-crest-badge" aria-hidden="true">
+              <span class="crest-top">✦</span>
+              <span class="crest-main">المرور</span>
+              <span class="crest-sub">الأمن العام</span>
+            </div>
+            <div class="gov-agency-names">
+              <strong>المديرية العامة للمرور</strong>
+              <span>وزارة الداخلية</span>
+            </div>
+          </div>
+          <div class="gov-service-attrs">
+            <div class="gov-attr-row"><span>نوع الخدمة</span><strong>خدمة استعلامية</strong></div>
+            <div class="gov-attr-row"><span>الفئة المستهدفة</span><strong>الأفراد</strong></div>
+            <div class="gov-attr-row"><span>رسوم الخدمة</span><strong>مجانية</strong></div>
+            <div class="gov-attr-row"><span>قنوات تقديم الخدمة</span><strong>الموقع الإلكتروني</strong></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-block">
+        <h3 class="footer-block-title">تواصل معنا</h3>
+        <a href="#top" class="social-btn-square">𝕏</a>
+      </div>
+      <div class="footer-block">
+        <h3 class="footer-block-title">أدوات الإتاحة والوصول</h3>
+        <div class="accessibility-tools">
+          <button type="button" class="a11y-btn" id="contrastToggle" title="تباين الألوان">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <button type="button" class="a11y-btn" id="zoomInBtn" title="تكبير النص">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+          </button>
+          <button type="button" class="a11y-btn" id="zoomOutBtn" title="تصغير النص">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M8 11h6"/></svg>
+          </button>
+          <button type="button" class="a11y-btn" id="resetA11yBtn" title="إعادة ضبط">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 0-4 12.75V17h8v-2.25A7 7 0 0 0 12 2z"/><path d="M9 21h6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="footer-bottom-meta">
+        <p>جميع الحقوق محفوظة © 2026</p>
+        <p>مرور الرياض · فحص تصريح التظليل</p>
+      </div>
+      <div class="vision-mark">
+        <strong>رؤية السعودية 2030</strong>
+        <span>VISION 2030</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ربط قاعدة بيانات Firebase Firestore السحابية -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // ضع بيانات مشروعك من Firebase هنا
+
+
+
+
+
+      const firebaseConfig = {
+          apiKey: "AIzaSyCdzz6TNatlZRHk14fD_KQkrBG4-jmkjPw",
+          authDomain: "tint-permit-system.firebaseapp.com",
+          projectId: "tint-permit-system",
+          storageBucket: "tint-permit-system.firebasestorage.app",
+          messagingSenderId: "180198108202",
+          appId: "1:180198108202:web:a13371f25ddc6ef4afa753",
+          measurementId: "G-0BXT26SLLH"
+      };
+
+
+
+
+
+
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    function normalizePlate(value) {
+      const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
+      const persianDigits = "۰۱۲۳۴۵۶۷۸۹";
+      return String(value || "")
+        .normalize("NFKC")
+        .replace(/[٠-٩]/g, (d) => String(arabicDigits.indexOf(d)))
+        .replace(/[۰-۹]/g, (d) => String(persianDigits.indexOf(d)))
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+        .replace(/[\s\-_./\\]+/g, "")
+        .toUpperCase();
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    const form = document.getElementById("permitLookupForm");
+    const input = document.getElementById("plateNumberInput");
+    const resultBox = document.getElementById("lookupResult");
+    const submitBtn = document.getElementById("submitLookupBtn");
+
+    async function runLookup(rawPlate) {
+      const cleaned = String(rawPlate || "").trim();
+      const normalized = normalizePlate(cleaned);
+
+      if (normalized.length < 2) {
+        resultBox.hidden = false;
+        resultBox.innerHTML = `
+          <div class="verification-card not-found">
+            <div class="verification-banner">
+              <span class="verification-banner-icon">!</span>
+              <h4 class="verification-banner-title">يرجى إدخال رقم اللوحة بشكل صحيح</h4>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.querySelector("span").textContent = "جاري التحقق...";
+
+      try {
+        // جلب البيانات من قاعدة البيانات السحابية
+        const docRef = doc(db, "permits", normalized);
+        const docSnap = await getDoc(docRef);
+
+        resultBox.hidden = false;
+
+        if (!docSnap.exists()) {
+          resultBox.innerHTML = `
+            <div class="verification-card not-found">
+              <div class="verification-banner">
+                <span class="verification-banner-icon">✕</span>
+                <h4 class="verification-banner-title">لا يوجد تصريح مسجل لهذه المركبة</h4>
+              </div>
+              <div class="verification-rows">
+                <div class="verification-row">
+                  <span>رقم لوحة المركبة المدخل</span>
+                  <strong>${escapeHtml(cleaned)}</strong>
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const data = docSnap.data();
+        const status = data.status || "valid";
+
+        let cardClass = "";
+        let bannerTitle = "المركبة مصرح لها بالتظليل";
+        let bannerIcon = "✓";
+        let statusText = "ساري المفعول";
+        let statusColorClass = "status-green";
+
+        if (status === "expired") {
+          cardClass = "expired";
+          bannerTitle = "تصريح التظليل منتهي الصلاحية";
+          bannerIcon = "!";
+          statusText = "منتهي";
+          statusColorClass = "status-amber";
+        } else if (status === "revoked") {
+          cardClass = "revoked";
+          bannerTitle = "تصريح التظليل ملغى";
+          bannerIcon = "✕";
+          statusText = "ملغى";
+          statusColorClass = "status-red";
+        }
+
+        resultBox.innerHTML = `
+          <div class="verification-card ${cardClass}">
+            <div class="verification-banner">
+              <span class="verification-banner-icon">${bannerIcon}</span>
+              <h4 class="verification-banner-title">${bannerTitle}</h4>
+            </div>
+            <div class="verification-rows">
+              <div class="verification-row">
+                <span>نوع الإجراء / الطلب</span>
+                <strong>${escapeHtml(data.procedureType || "استثناء تظليل مركبة (طبي)")}</strong>
+              </div>
+              <div class="verification-row">
+                <span>حالة التصريح</span>
+                <strong class="${statusColorClass}">${statusText}</strong>
+              </div>
+              <div class="verification-row">
+                <span>رقم لوحة المركبة</span>
+                <strong>${escapeHtml(data.plateNumber)}</strong>
+              </div>
+              <div class="verification-row">
+                <span>رقم التقرير الطبي</span>
+                <strong>${escapeHtml(data.reportNumber)}</strong>
+              </div>
+              <div class="verification-row">
+                <span>تاريخ إصدار التصريح</span>
+                <strong>${escapeHtml(data.issueDate)}</strong>
+              </div>
+              <div class="verification-row">
+                <span>تاريخ انتهاء التصريح</span>
+                <strong>${escapeHtml(data.expiryDate)}</strong>
+              </div>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        resultBox.hidden = false;
+        resultBox.innerHTML = `
+          <div class="verification-card not-found">
+            <div class="verification-banner">
+              <span class="verification-banner-icon">!</span>
+              <h4 class="verification-banner-title">تعذر الاتصال بقاعدة البيانات، تأكد من إعدادات Firebase</h4>
+            </div>
+          </div>
+        `;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.querySelector("span").textContent = "فحص التصريح";
+      }
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runLookup(input.value);
+    });
+
+    // إذا تم مسح باركود يحتوي على رقم اللوحة في الرابط (?plate=...) يملأ الخانة تلقائياً
+    const urlParams = new URLSearchParams(window.location.search);
+    const prefilledPlate = urlParams.get("plate");
+    if (prefilledPlate) {
+      input.value = prefilledPlate;
+    }
+
+    // أدوات الإتاحة
+    let fontSizePx = 16;
+    document.getElementById("contrastToggle").addEventListener("click", () => document.body.classList.toggle("high-contrast"));
+    document.getElementById("zoomInBtn").addEventListener("click", () => { fontSizePx = Math.min(20, fontSizePx + 1); document.documentElement.style.fontSize = fontSizePx + "px"; });
+    document.getElementById("zoomOutBtn").addEventListener("click", () => { fontSizePx = Math.max(14, fontSizePx - 1); document.documentElement.style.fontSize = fontSizePx + "px"; });
+    document.getElementById("resetA11yBtn").addEventListener("click", () => { fontSizePx = 16; document.documentElement.style.fontSize = "16px"; document.body.classList.remove("high-contrast"); });
+  </script>
+</body>
+</html>
